@@ -1,21 +1,21 @@
-//
-//  ContentView.swift
-//  BrewTimer
-//
-//  Created by Arda Özdemir on 2025-11-27.
-//
-
 import SwiftUI
 
 struct ContentView: View {
+    @StateObject var vm = TimerViewModel()
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        ZStack {
+            if vm.selectedMethod == nil {
+                MethodSelectionView(vm: vm)
+                    .transition(.move(edge: .leading))
+                    .zIndex(0)
+            } else {
+                MergedTimerView(vm: vm, method: vm.selectedMethod!)
+                    .transition(.move(edge: .trailing))
+                    .zIndex(1)
+            }
         }
-        .padding()
+        .animation(.easeInOut(duration: 0.35), value: vm.selectedMethod)
     }
 }
 
